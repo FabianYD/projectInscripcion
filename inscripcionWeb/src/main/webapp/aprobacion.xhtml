@@ -1,0 +1,48 @@
+<!DOCTYPE html
+    PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:f="http://java.sun.com/jsf/core" xmlns:h="http://java.sun.com/jsf/html" xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+</h:head>
+
+<body>
+    <p:growl>
+        <p:autoUpdate />
+    </p:growl>
+    <div class="card">
+        <p:panel>
+            <h:form>
+                <p:commandButton value="Actualizar listado" icon="pi pi-refresh" update="@form"
+                    actionListener="#{beanAprobacion.actionListenerActualizarLista()}" />
+                <p:dataTable value="#{beanAprobacion.listaInscripcionesPendientesAprobacion}" var="c">
+                    <p:column headerText="ID">
+                        <h:outputText value="#{c.idInscripcionCab}" />
+                    </p:column>
+                    <p:column headerText="ESTUDIANTE">
+                        <h:outputText value="#{c.insEstudiante.cedula}" />
+                    </p:column>
+                    <p:column headerText="FECHA">
+                        <h:outputText value="#{c.fecha}" />
+                    </p:column>
+                    <p:column headerText="Precio">
+                        <h:outputText value="#{c.valorTotal}" />
+                    </p:column>
+                    <p:column headerText="APROBADO">
+                        <h:outputText value="#{c.aprobado}" />
+                    </p:column>
+                    <p:column headerText="PAGADO">
+                        <h:outputText value="#{c.pagado}" />
+                    </p:column>
+                    <p:column headerText="OPCIONES">
+                        <p:commandButton value="Aprobar" icon="pi pi-check-square" update="@form"
+                            action="#{beanAprobacion.actionListenerAprobarInscripcion(c.idInscripcionCab)}">
+                        </p:commandButton>
+                    </p:column>
+                </p:dataTable>
+            </h:form>
+        </p:panel>
+    </div>
+</body>
+
+</html>

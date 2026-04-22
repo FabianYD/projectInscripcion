@@ -1,0 +1,54 @@
+<!DOCTYPE html
+    PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:f="http://java.sun.com/jsf/core" xmlns:h="http://java.sun.com/jsf/html" xmlns:p="http://primefaces.org/ui">
+<h:head>
+</h:head>
+
+<body>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <p:growl>
+        <p:autoUpdate />
+    </p:growl>
+    <div class="card">
+        <p:steps activeIndex="2">
+            <p:menuitem value="Registro" />
+            <p:menuitem value="Selección de cursos" />
+            <p:menuitem value="Inscripciones" />
+            <p:menuitem value="Pago" />
+        </p:steps>
+        <p:panel>
+            <h:form id="form2">
+                <p:commandButton value="Actualizar listado" icon="pi pi-refresh" update="@form"
+                    actionListener="#{beanInscripcion.actionListenerActualizarListaInscripcionesEstudiante()}" />
+                <p:commandButton value="Inicio" icon="pi pi-home" action="index" />
+                <p:dataTable value="#{beanInscripcion.listaInscripcionesEstudiante}" var="c">
+                    <p:column headerText="ID">
+                        <h:outputText value="#{c.idInscripcionCab}" />
+                    </p:column>
+                    <p:column headerText="ESTUDIANTE">
+                        <h:outputText value="#{c.insEstudiante.cedula}" />
+                    </p:column>
+                    <p:column headerText="FECHA">
+                        <h:outputText value="#{c.fecha}" />
+                    </p:column>
+                    <p:column headerText="Precio">
+                        <h:outputText value="#{c.valorTotal}" />
+                    </p:column>
+                    <p:column headerText="APROBADO">
+                        <h:outputText value="#{c.aprobado}" />
+                    </p:column>
+                    <p:column headerText="PAGADO">
+                        <h:outputText value="#{c.pagado}" />
+                    </p:column>
+                    <p:column headerText="OPCIONES">
+                        <p:commandButton value="Ver detalle" icon="pi pi-search"
+                            action="#{beanInscripcion.actionVerDetalle(c)}"></p:commandButton>
+                    </p:column>
+                </p:dataTable>
+            </h:form>
+        </p:panel>
+    </div>
+</body>
+
+</html>

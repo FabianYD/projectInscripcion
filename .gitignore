@@ -1,0 +1,20 @@
+.metadata/
+RemoteSystemsTempFiles/
+
+# Eclipse/IDE
+**/.recommenders/
+**/.classpath.bak
+**/.project.bak
+**/.settings/*.bak
+
+# Build outputs
+**/build/
+**/bin/
+
+# Java
+**/*.class
+**/*.log
+
+# OS
+.DS_Store
+Thumbs.db

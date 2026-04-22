@@ -1,0 +1,59 @@
+<!DOCTYPE html
+    PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:f="http://java.sun.com/jsf/core" xmlns:h="http://java.sun.com/jsf/html" xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+</h:head>
+
+<body>
+    <p:growl>
+        <p:autoUpdate />
+    </p:growl>
+    <div class="card">
+        <p:steps activeIndex="3">
+            <p:menuitem value="Registro" />
+            <p:menuitem value="Selección de cursos" />
+            <p:menuitem value="Inscripciones" />
+            <p:menuitem value="Pago" />
+        </p:steps>
+        <p:panel>
+            <h:form>
+                <p:commandButton value="Regresar a inscripciones" icon="pi pi-arrow-left" action="inscripciones" />
+                <p:commandButton value="Pagar" icon="pi pi-money-bill" update="@form"
+                    actionListener="#{beanInscripcion.actionListenerPagarInscripcion()}" />
+                <p:panelGrid columns="2">
+                    <h:outputText value="ID inscripción:" />
+                    <h:outputText value="#{beanInscripcion.inscripcionSeleccionada.idInscripcionCab}" />
+                    <h:outputText value="Fecha:" />
+                    <h:outputText value="#{beanInscripcion.inscripcionSeleccionada.fecha}" />
+                    <h:outputText value="Estudiante Cédula:" />
+                    <h:outputText value="#{beanInscripcion.inscripcionSeleccionada.insEstudiante.cedula}" />
+                    <h:outputText value="Estudiante nombres:" />
+                    <h:outputText value="#{beanInscripcion.inscripcionSeleccionada.insEstudiante.apellidos} 
+#{beanInscripcion.inscripcionSeleccionada.insEstudiante.nombres}" />
+                    <h:outputText value="Aprobado:" />
+                    <h:outputText value="#{beanInscripcion.inscripcionSeleccionada.aprobado}" />
+                    <h:outputText value="Pagado:" />
+                    <h:outputText value="#{beanInscripcion.inscripcionSeleccionada.pagado}" />
+                </p:panelGrid>
+                <p:dataTable value="#{beanInscripcion.inscripcionSeleccionada.insInscripcionDets}" var="d">
+                    <p:column headerText="ID">
+                        <h:outputText value="#{d.idInscripcionDet}" />
+                    </p:column>
+                    <p:column headerText="CURSO">
+                        <h:outputText value="#{d.insCurso.nombre}" />
+                    </p:column>
+                    <p:column headerText="PRECIO">
+                        <h:outputText value="#{d.insCurso.precio}" />
+                        <f:facet name="footer">
+                            <h:outputText value="#{beanInscripcion.inscripcionSeleccionada.valorTotal}" />
+                        </f:facet>
+                    </p:column>
+                </p:dataTable>
+            </h:form>
+        </p:panel>
+    </div>
+</body>
+
+</html>

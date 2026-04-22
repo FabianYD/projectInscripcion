@@ -1,0 +1,43 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+</h:head>
+<body>
+    <p:growl>
+        <p:autoUpdate />
+    </p:growl>
+    <div class="card">
+        <p:steps activeIndex="0">
+            <p:menuitem value="Registro" />
+            <p:menuitem value="Selección de cursos" />
+            <p:menuitem value="Inscripciones" />
+            <p:menuitem value="Pago" />
+        </p:steps>
+        <p:panel>
+            <h:form>
+                <p:panelGrid columns="2">
+                    <h:outputText value="Cédula:" />
+                    <p:inputText size="11" maxlength="11" required="true"
+                                 requiredMessage="Ingrese la cédula."
+                                 value="#{beanInscripcion.estudiante.cedula}" />
+                    <h:outputText value="Apellidos:" />
+                    <p:inputText size="20" maxlength="50" required="true"
+                                 requiredMessage="Ingrese los apellidos."
+                                 value="#{beanInscripcion.estudiante.apellidos}" />
+                    <h:outputText value="Nombres:" />
+                    <p:inputText size="20" maxlength="50" required="true"
+                                 requiredMessage="Ingrese los nombres."
+                                 value="#{beanInscripcion.estudiante.nombres}" />
+                    <p:commandButton value="Registrar" icon="pi pi-save"
+                                     action="#{beanInscripcion.actionRegistrarEstudiante()}" />
+                </p:panelGrid>
+            </h:form>
+        </p:panel>
+    </div>
+</body>
+</html>

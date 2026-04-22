@@ -1,0 +1,56 @@
+<!DOCTYPE html
+    PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:f="http://java.sun.com/jsf/core" xmlns:h="http://java.sun.com/jsf/html" xmlns:p="http://primefaces.org/ui">
+<h:head>
+</h:head>
+
+<body>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <p:growl>
+        <p:autoUpdate />
+    </p:growl>
+    <div class="card">
+        <p:steps activeIndex="1">
+            <p:menuitem value="Registro" />
+            <p:menuitem value="Selección de cursos" />
+            <p:menuitem value="Inscripciones" />
+            <p:menuitem value="Pago" />
+        </p:steps>
+        <p:panel>
+            <h:form id="form1">
+                <p:panelGrid columns="2">
+                    <h:outputText value="Seleccione el curso:" />
+                    <p:selectOneMenu value="#{beanInscripcion.idCursoSeleccionado}">
+                        <f:selectItem itemLabel="Seleccione un curso..." itemValue="0" noSelectionOption="true" />
+                        <f:selectItems value="#{beanInscripcion.listaCursos}" var="c" itemLabel="#{c.nombre}"
+                            itemValue="#{c.idCurso}"></f:selectItems>
+                    </p:selectOneMenu>
+                    <p:commandButton value="Añadir" icon="pi pi-plus" update="@form,:form2"
+                        actionListener="#{beanInscripcion.actionListenerAdicionarCurso()}" />
+                </p:panelGrid>
+            </h:form>
+            <h:form id="form2">
+                <p:dataTable value="#{beanInscripcion.cabecera.insInscripcionDets}" var="i">
+                    <p:column headerText="Curso">
+                        <h:outputText value="#{i.insCurso.nombre}" />
+                    </p:column>
+                    <p:column headerText="Precio">
+                        <h:outputText value="#{i.insCurso.precio}" />
+                        <f:facet name="footer">
+                            <h:outputText value="#{beanInscripcion.cabecera.valorTotal}" />
+                        </f:facet>
+                    </p:column>
+                </p:dataTable>
+                <p:commandButton value="Registrar inscripción" icon="pi pi-check-square"
+                    action="#{beanInscripcion.actionRegistrarInscripcion()}" />
+                <p:commandButton value="Cancelar inscripción" icon="pi pi-times"
+                    action="#{beanInscripcion.actionCancelarInscripcion()}" />
+                <p:commandButton value="Ver inscripciones" icon="pi pi-search"
+                    action="#{beanInscripcion.actionVerInscripcionesEstudiante()}" />
+            </h:form>
+        </p:panel>
+    </div>
+</body>
+
+</html>
